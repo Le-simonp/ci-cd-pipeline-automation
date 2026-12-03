@@ -21,7 +21,7 @@ docker build -t simple-cicd . && docker run -p 3000:3000 simple-cicd
 
 ## Setup
 1. Push project ke repo GitHub (nama repo bebas, branch `main`).
-2. Di server (VPS Ubuntu): install Docker, lalu
+2. Di server: install Docker, lalu
    ```bash
    mkdir ~/simple-cicd
    # copy docker-compose.yml ke ~/simple-cicd/
