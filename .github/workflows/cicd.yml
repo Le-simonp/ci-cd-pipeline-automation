@@ -19,7 +19,7 @@ jobs:
       - run: npm ci
       - run: npm test
 
-  # 2. Build image Docker lalu push ke GHCR (hanya di push ke main)
+  # 2. Build image Docker lalu push ke GHCR 
   build:
     needs: test
     if: github.event_name == 'push'
@@ -45,8 +45,8 @@ jobs:
             ${{ env.IMAGE }}:latest
             ${{ env.IMAGE }}:${{ github.sha }}
 
-  # 3. CD: SSH ke server, pull image terbaru, restart container
-    deploy:
+  # 3. CD: deploy di VM lewat self-hosted runner
+  deploy:
     needs: build
     runs-on: self-hosted
     permissions:
