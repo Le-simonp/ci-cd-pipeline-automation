@@ -46,19 +46,17 @@ jobs:
             ${{ env.IMAGE }}:${{ github.sha }}
 
   # 3. CD: SSH ke server, pull image terbaru, restart container
-  deploy:
+    deploy:
     needs: build
-    runs-on: ubuntu-latest
+    runs-on: self-hosted
+    permissions:
+      packages: read
     steps:
-      - uses: appleboy/ssh-action@v1.0.3
-        with:
-          host: ${{ secrets.SERVER_HOST }}
-          username: ${{ secrets.SERVER_USER }}
-          key: ${{ secrets.SERVER_SSH_KEY }}
-          script: |
-            cd ~/simple-cicd
-            echo "${{ secrets.GHCR_PAT }}" | docker login ghcr.io -u ${{ github.repository_owner }} --password-stdin
-                        export GH_OWNER=$(echo "${{ github.repository_owner }}" | tr 'A-Z' 'a-z')
-            docker compose pull
-            docker compose up -d
-            docker image prune -f
+      - name: Deploy
+        run: |
+          cd ~/simple-cicd
+          echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u ${{ github.actor }} --password-stdin
+          export GH_OWNER=$(echo "${{ github.repository_owner }}" | tr 'A-Z' 'a-z')
+          docker compose pull
+          docker compose up -d
+          docker image prune -f
