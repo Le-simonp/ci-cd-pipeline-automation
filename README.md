@@ -32,10 +32,3 @@ docker build -t simple-cicd . && docker run -p 3000:3000 simple-cicd
 4. Buat Personal Access Token (scope `read:packages`) → Secret `GHCR_PAT`
 5. Tambah Secrets lain: `SERVER_HOST`, `SERVER_USER`
 6. Push ke `main`, lihat tab **Actions**.
-
-
-## Ide pengembangan
-- Tambah lint (ESLint) & scan image (Trivy) di job `test`/`build`
-- Notifikasi Telegram/Discord saat deploy
-- Pisah environment staging & production
-- Rollback pakai tag `${{ github.sha }}`
