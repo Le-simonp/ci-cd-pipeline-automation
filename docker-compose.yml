@@ -1,4 +1,3 @@
-# Dipakai di SERVER (VPS) untuk menjalankan image hasil pipeline
 services:
   app:
     image: ghcr.io/${GH_OWNER}/simple-cicd:latest
