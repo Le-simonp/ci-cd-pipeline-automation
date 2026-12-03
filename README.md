@@ -33,7 +33,6 @@ docker build -t simple-cicd . && docker run -p 3000:3000 simple-cicd
 5. Tambah Secrets lain: `SERVER_HOST`, `SERVER_USER`
 6. Push ke `main`, lihat tab **Actions**.
 
-> Belum punya server? Hapus job `deploy`, pipeline tetap jalan sampai image ter-push ke GHCR.
 
 ## Ide pengembangan
 - Tambah lint (ESLint) & scan image (Trivy) di job `test`/`build`
